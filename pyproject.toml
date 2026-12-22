@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "buycheck"
+version = "0.1.0"
+description = "Check a distributor's ERP export and rank each data problem by how much it changes the purchase orders"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["duckdb>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pandas", "openpyxl"]
+
+[project.scripts]
+buycheck = "buycheck.__main__:main"
+
+[tool.setuptools]
+packages = ["buycheck"]
